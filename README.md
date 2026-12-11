@@ -136,6 +136,7 @@ https://github.com/Sipita-Sergey/skill-hunter/releases/download/latest/skill-hun
 - 🤖 Бот со скиллами — https://t.me/sipita_sergey_bot — забрать скиллы и материалы
 - ВКонтакте — https://vk.ru/sipita08
 - MAX — https://max.ru/join/ckqMy6PLqC7lMcFUblNhWghGbWQEWMobrDAj0thJUFk
+- Instagram — https://www.instagram.com/sipitasergey/
 - Threads — https://www.threads.com/@sipitasergey
 - YouTube — https://www.youtube.com/@SipitaSergey
 - 🐞 Нашли ошибку или есть идея — [Issues](https://github.com/Sipita-Sergey/skill-hunter/issues)
