@@ -12,6 +12,7 @@ description: >-
   выносит. Не для создания и правки своих скиллов, общего совета «какой инструмент лучше»,
   поиска видео, готовых документов и шаблонов, обычных библиотек npm и pip и общего
   веб-поиска.
+license: MIT
 allowed-tools: Read, Grep, Glob, WebFetch, WebSearch, Bash(gh search:*), Bash(gh repo view:*), Bash(git ls-remote:*), Bash(git --version), Bash(python3 --version), Bash(python --version), Bash(command -v:*), Bash(printenv CLAUDECODE), Bash(ls:*), Bash(rg:*), Bash(python3 -I ${CLAUDE_SKILL_DIR}/tools/zabrat-opis.py:*), Bash(python -I ${CLAUDE_SKILL_DIR}/tools/zabrat-opis.py:*)
 background: false
 hooks:
@@ -225,4 +226,4 @@ SAFE / CAUTION / DANGER, у находок — цитата `файл:строк
 коммита; в ветке «проверка без установки» — закреплённая команда, которую он выполнит у себя. До «да» ничего не
 установлено.
 
-skill-hunter 1.0.1 · Собран по ТЗ от 10.12.2026, методичка 2.8.1
+skill-hunter 1.0.2 · Собран по ТЗ от 10.12.2026, методичка 2.8.1
