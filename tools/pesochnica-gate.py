@@ -158,8 +158,15 @@ def main():
         if prog == "rg" and any(t == "--pre" or t.startswith("--pre=") for t in toks[1:]):
             deny("Запрет песочницы: ключ rg --pre запускает программу на каждом файле клона — чужой код только читается. Ищи без него.")
         if prog == "git":
-            for t in toks[1:]:
-                if t == "-c" or t.startswith("--config") or t.startswith(GIT_EXEC_FLAGS) or (t.startswith("-u") and "clone" in toks):
+            # -c до подкоманды — настройка git (может запустить программу); после неё у switch, commit и др. это
+            # обычный ключ (git switch -c ветка). У clone и после подкоманды -c — та же настройка.
+            sub_i = 1
+            while sub_i < len(toks) and toks[sub_i].startswith("-"):
+                sub_i += 2 if toks[sub_i] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") else 1
+            sub = toks[sub_i] if sub_i < len(toks) else ""
+            for n, t in enumerate(toks[1:], 1):
+                is_cfg = t.startswith("-c") and (n < sub_i or sub in ("clone", ""))
+                if is_cfg or t.startswith("--config") or t.startswith(GIT_EXEC_FLAGS) or (t.startswith("-u") and "clone" in toks):
                     deny("Запрет песочницы: этот ключ git запускает программу по настройке или адресу из чужого репозитория. Читай клон командами без -c, --config, --upload-pack и --exec.")
             if "-C" in toks[1:-1]:
                 i = toks.index("-C", 1)
