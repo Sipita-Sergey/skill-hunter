@@ -1,0 +1,26 @@
+# Собирает раздачу Хантера при каждой правке в main и кладёт её в выпуск «latest».
+# Ссылки на скачивание постоянные: .../releases/download/latest/skill-hunter.zip и skill-hunter.md —
+# их дают INSTALL-FOR-AI.md и README. Руками поддерживается только репозиторий.
+name: build-skill
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Собрать архив и файл
+        run: python3 tools/build-dist.py
+      - name: Выложить в выпуск latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Хантер — архив и один файл" --notes "Собирается автоматически из main при каждой правке. Установка — INSTALL-FOR-AI.md."
+          gh release upload latest dist/skill-hunter.zip dist/skill-hunter.md --clobber
