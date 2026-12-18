@@ -27,7 +27,11 @@ REPO = "https://github.com/Sipita-Sergey/skill-hunter"
 
 # Что входит в скилл. Инструкции установки, README, сборка и проверки разработки в скилл не кладутся.
 SKILL_FILES = ["SKILL.md", "AGENTS.md", "VERSION", "CHANGELOG.md", "LICENSE",
-               "references/ugrozy-shablony.md", "tools/zabrat-opis.py", "tools/pesochnica-gate.py"]
+               "references/ugrozy-shablony.md", "tools/zabrat-opis.py", "tools/pesochnica-gate.py",
+               # Журнал и сторож обновлений: в «Навыках» хуков нет, сторож там не встанет и ничего не делает;
+               # скрипт журнала шаги зовут и там, где есть постоянный диск.
+               "tools/zhurnal-obnovleniy.py", "tools/obnovlenie_obshchee.py", "tools/obnovlenie-gate.py",
+               "tools/obnovlenie-zametil.py", "tools/postavit-storozh.py"]
 STEPS_ALL = sorted(p.name for p in (ROOT / "steps").glob("*.md"))
 # Ветка «только поиск»: шаги 00–04 и 07 (SKILL.md, «Три ветки среды»).
 STEPS_SINGLE = ["00-proverit-versiyu-i-sredu.md", "01-ponyat-zadachu.md", "02-obojti-kuriruemye.md",
